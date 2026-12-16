@@ -1,0 +1,38 @@
+<svg viewBox="0 0 230 135" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#abd5be" stroke-width=".65" opacity=".32">
+<defs><linearGradient id="fade" x1="0" x2="1" y1=".7" y2=".3"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient><mask id="f"><rect fill="url(#fade)" width="230" height="135"/></mask></defs>
+<g mask="url(#f)">
+<path d="M0 50 C95 -122 135 195 250 74"/>
+<path d="M0 52 C95 -118 135 191 250 71"/>
+<path d="M0 54 C95 -114 135 187 250 68"/>
+<path d="M0 56 C95 -110 135 183 250 65"/>
+<path d="M0 58 C95 -106 135 179 250 62"/>
+<path d="M0 60 C95 -102 135 175 250 59"/>
+<path d="M0 62 C95 -98 135 171 250 56"/>
+<path d="M0 64 C95 -94 135 167 250 53"/>
+<path d="M0 66 C95 -90 135 163 250 50"/>
+<path d="M0 68 C95 -86 135 159 250 47"/>
+<path d="M0 70 C95 -82 135 155 250 44"/>
+<path d="M0 72 C95 -78 135 151 250 41"/>
+<path d="M0 74 C95 -74 135 147 250 38"/>
+<path d="M0 76 C95 -70 135 143 250 35"/>
+<path d="M0 78 C95 -66 135 139 250 32"/>
+<path d="M0 80 C95 -62 135 135 250 29"/>
+<path d="M0 82 C95 -58 135 131 250 26"/>
+<path d="M0 84 C95 -54 135 127 250 23"/>
+<path d="M0 86 C95 -50 135 123 250 20"/>
+<path d="M0 88 C95 -46 135 119 250 17"/>
+<path d="M0 90 C95 -42 135 115 250 14"/>
+<path d="M0 92 C95 -38 135 111 250 11"/>
+<path d="M0 94 C95 -34 135 107 250 8"/>
+<path d="M0 96 C95 -30 135 103 250 5"/>
+<path d="M0 98 C95 -26 135 99 250 2"/>
+<path d="M0 100 C95 -22 135 95 250 -1"/>
+<path d="M0 102 C95 -18 135 91 250 -4"/>
+<path d="M0 104 C95 -14 135 87 250 -7"/>
+<path d="M0 106 C95 -10 135 83 250 -10"/>
+<path d="M0 108 C95 -6 135 79 250 -13"/>
+<path d="M0 110 C95 -2 135 75 250 -16"/>
+<path d="M0 112 C95 2 135 71 250 -19"/>
+<path d="M0 114 C95 6 135 67 250 -22"/>
+<path d="M0 116 C95 10 135 63 250 -25"/>
+</g></svg>
