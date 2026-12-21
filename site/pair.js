@@ -12,7 +12,7 @@ function clearCode(){
 async function run(operation='status'){
  if(busy)return
  busy=true
- document.querySelectorAll('button').forEach(b=>b.disabled=true)
+ document.querySelectorAll('button:not(#ping)').forEach(b=>b.disabled=true)
  clearCode()
  try{
   const s=JSON.parse(localStorage.getItem(sessionKey))
@@ -49,7 +49,7 @@ async function run(operation='status'){
   user=''
  }finally{
   busy=false
-  document.querySelectorAll('button').forEach(b=>b.disabled=false)
+  document.querySelectorAll('button:not(#ping)').forEach(b=>b.disabled=false)
  }
 }
 el('refresh').onclick=()=>run()
@@ -62,3 +62,24 @@ el('copy').onclick=async()=>{
 window.addEventListener('storage',e=>{if(e.key===sessionKey&&JSON.parse(e.newValue)?.user?.id!==user)run()})
 window.addEventListener('pageshow',e=>{if(e.persisted)run()})
 run()
+
+el('ping').onclick=async()=>{
+ const button=el('ping'),result=el('network')
+ button.disabled=true
+ result.textContent='正在连接…'
+ const ctrl=new AbortController(),start=performance.now()
+ const timer=setTimeout(()=>ctrl.abort(),9000)
+ try{
+  const response=await fetch('https://qymcoayryprghsgwfyvn.supabase.co/rest/v1/rpc/shortcut_expense',{
+   method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal,
+   headers:{apikey:'sb_publishable_XX6YmKgpHgUZiR4aAN6yeQ_RmmHC15A','Content-Type':'application/json'},
+   body:JSON.stringify({device_key:'network-test',answer:'',amounts:'',fingerprint:''})})
+  if(!response.ok||(await response.json()).status!=='未入账，请重新配对')throw Error()
+  result.textContent='账本接口可达，耗时 '+Math.round(performance.now()-start)+' 毫秒。此项不检查个人码或千问。'
+ }catch(e){
+  result.textContent=(ctrl.signal.aborted?'账本连接超时。':'暂时连不上账本。')+'请切换 Wi-Fi 或蜂窝网络后再测。'
+ }finally{
+  clearTimeout(timer)
+  button.disabled=false
+ }
+}
